@@ -50,7 +50,7 @@ private_key_file=/path/to/.ssh/key_rsa
 
 ### Fetch and extract ports using ansible
 
-*   `$ ansible -m raw -a 'portsnap fetch extract' prod
+*   `$ ansible -m raw -a 'portsnap fetch extract' prod`
 
     *   If not root on target: `$ ansible -m raw -a 'sudo portsnap fetch extract' prod`
 

@@ -29,3 +29,31 @@ server-ip domain= ansible_python_interpreter=/usr/local/bin/python3
 
     *   **do not include the 'www'**
 
+### Modify ansible.cfg file
+
+```
+[defaults]
+inventory=hosts
+stdout_callback=skippy
+remote_user=root
+private_key_file=/path/to/.ssh/key_rsa
+```
+1.  Change `remote_user` if necessary
+
+2.  Change `private_key_file` accordingly
+
+### Install Python 3 on target using ansible
+
+*   `$ ansible -m raw -a 'pkg install -y python3' prod`
+
+    *   If not root on target: `$ ansible -m raw -a 'sudo pkg install -y python3' prod`
+
+### Fetch and extract ports using ansible
+
+*   `$ ansible -m raw -a 'portsnap fetch extract' prod
+
+    *   If not root on target: `$ ansible -m raw -a 'sudo portsnap fetch extract' prod`
+
+### Run playbook
+
+*   `$ ansible-playbook setup.yml`

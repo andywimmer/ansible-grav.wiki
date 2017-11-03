@@ -1,4 +1,8 @@
-# Usage
+There are a few extra steps required for FreeBSD. Notably, using Ansible to run two commands via SSH prior to running the playbook:
+
+*   First command installs Python3 so Ansible can function
+
+*   Second command fetches and extracts ports via portsnap - this is for later installation of APCu cache. \[Note: the `portsnap fetch extract` command can take several minutes to complete\]
 
 ### Install Ansible on your host or 'control' machine per the [instructions](http://docs.ansible.com/ansible/intro_installation.html#installing-the-control-machine)
 

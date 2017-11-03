@@ -60,4 +60,4 @@ private_key_file=/path/to/.ssh/key_rsa
 
 ### Run playbook
 
-*   `$ ansible-playbook setup.yml`
+*   `$ ansible-playbook provisions.yml`
